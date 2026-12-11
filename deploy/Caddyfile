@@ -1,0 +1,71 @@
+# TLS certificates are issued and renewed automatically (Let's Encrypt).
+{
+	email {$ACME_EMAIL}
+	servers {
+		trusted_proxies static private_ranges
+	}
+}
+
+(common) {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=63072000; includeSubDomains"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+	# Large uploads are bounded again by the API (MAX_UPLOAD_MB).
+	request_body {
+		max_size 210MB
+	}
+	log {
+		output stdout
+		format json
+	}
+}
+
+{$APP_DOMAIN} {
+	import common
+	# Where to report vulnerabilities (RFC 9116). Renew SECURITY_TXT_EXPIRES yearly.
+	handle /.well-known/security.txt {
+		header Content-Type "text/plain; charset=utf-8"
+		respond "Contact: {$SECURITY_CONTACT}
+Expires: {$SECURITY_TXT_EXPIRES}
+Preferred-Languages: en
+Canonical: https://{$APP_DOMAIN}/.well-known/security.txt
+"
+	}
+	# API, including the live-update WebSocket and signed downloads.
+	handle /v1/* {
+		reverse_proxy api:8080
+	}
+	# Health probes and metrics are for the host only, never the internet.
+	handle /healthz {
+		respond 404
+	}
+	handle /readyz {
+		respond 404
+	}
+	handle {
+		reverse_proxy web:3100 {
+			# The image's built-in policy names the sign-in server chosen at
+			# build time; replace it so sign-out can reach this AUTH_DOMAIN.
+			header_down Content-Security-Policy "frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://{$AUTH_DOMAIN}"
+		}
+	}
+}
+
+{$AUTH_DOMAIN} {
+	import common
+	# The Keycloak admin console and admin API are reachable only from the
+	# administrators' network (ADMIN_ALLOW_CIDR, e.g. your office or VPN).
+	@admin {
+		path /admin /admin/*
+		not remote_ip {$ADMIN_ALLOW_CIDR}
+	}
+	respond @admin 403
+	# Keycloak's management endpoints (health, metrics) stay private.
+	@mgmt path /health /health/* /metrics
+	respond @mgmt 404
+	reverse_proxy keycloak:8080
+}

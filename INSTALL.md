@@ -5,8 +5,8 @@ server with Docker Compose, using the kit in [`deploy/`](deploy).
 
 | Image | Contents |
 |---|---|
-| `ghcr.io/mshahidharis/cyberttx-release/api:1.0.0` | API, background worker and `ctl` admin tool |
-| `ghcr.io/mshahidharis/cyberttx-release/web:1.0.0` | Web application |
+| `ghcr.io/mshahidharis/cyberttx-release/api:1.0.1` | API, background worker and `ctl` admin tool |
+| `ghcr.io/mshahidharis/cyberttx-release/web:1.0.1` | Web application |
 
 Both images are built for `linux/amd64` and `linux/arm64`. They run as a
 non-root user and contain no secrets.
@@ -34,7 +34,7 @@ git clone https://github.com/mshahidharis/cyberttx-release.git
 cd cyberttx-release/deploy
 ```
 
-You can also download `cyberttx-deploy-1.0.0.tar.gz` from the
+You can also download `cyberttx-deploy-1.0.1.tar.gz` from the
 [releases page](https://github.com/mshahidharis/cyberttx-release/releases).
 
 ## 3. Configure

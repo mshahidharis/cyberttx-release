@@ -69,7 +69,7 @@ services:
 
   web:
     <<: *common
-    image: ${IMAGE_REPOSITORY:-ghcr.io/mshahidharis/cyberttx-release}/web:${IMAGE_TAG:-1.0.0}
+    image: ${IMAGE_REPOSITORY:-ghcr.io/mshahidharis/cyberttx-release}/web:${IMAGE_TAG:-1.0.1}
     read_only: true
     tmpfs: [/tmp, /app/.next/cache]
     environment:
@@ -83,7 +83,7 @@ services:
 
   api:
     <<: *common
-    image: ${IMAGE_REPOSITORY:-ghcr.io/mshahidharis/cyberttx-release}/api:${IMAGE_TAG:-1.0.0}
+    image: ${IMAGE_REPOSITORY:-ghcr.io/mshahidharis/cyberttx-release}/api:${IMAGE_TAG:-1.0.1}
     read_only: true
     environment:
       <<: *app-env
@@ -108,7 +108,7 @@ services:
 
   worker:
     <<: *common
-    image: ${IMAGE_REPOSITORY:-ghcr.io/mshahidharis/cyberttx-release}/api:${IMAGE_TAG:-1.0.0}
+    image: ${IMAGE_REPOSITORY:-ghcr.io/mshahidharis/cyberttx-release}/api:${IMAGE_TAG:-1.0.1}
     read_only: true
     entrypoint: ["/usr/local/bin/worker"]
     environment:

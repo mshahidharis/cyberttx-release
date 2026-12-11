@@ -46,8 +46,8 @@ images, a deployment kit and the guides. The source code is not public.
 ## Container images
 
 ```text
-ghcr.io/mshahidharis/cyberttx-release/api:1.0.0
-ghcr.io/mshahidharis/cyberttx-release/web:1.0.0
+ghcr.io/mshahidharis/cyberttx-release/api:1.0.1
+ghcr.io/mshahidharis/cyberttx-release/web:1.0.1
 ```
 
 The images are built for `linux/amd64` and `linux/arm64`. They run as a
